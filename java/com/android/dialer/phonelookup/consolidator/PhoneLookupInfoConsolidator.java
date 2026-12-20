@@ -84,9 +84,9 @@ public final class PhoneLookupInfoConsolidator {
       ImmutableList.of(
           NameSource.CP2_DEFAULT_DIRECTORY,
           NameSource.CP2_EXTENDED_DIRECTORY,
-          NameSource.PEOPLE_API,
-          NameSource.CEQUINT,
           NameSource.CNAP,
+          NameSource.CEQUINT,
+          NameSource.PEOPLE_API,
           NameSource.PHONE_NUMBER_CACHE);
 
   private final @NameSource int nameSource;

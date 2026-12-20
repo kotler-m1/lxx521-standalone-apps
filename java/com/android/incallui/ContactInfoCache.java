@@ -840,7 +840,7 @@ public class ContactInfoCache implements OnImageLoadCompleteListener {
       if (!callerInfo.contactExists && phoneNumberService != null) {
         Log.d(TAG, "Contact lookup. Local contacts miss, checking remote");
         final PhoneNumberServiceListener listener =
-            new PhoneNumberServiceListener(callId, queryToken.queryId);
+            new PhoneNumberServiceListener(callId, queryToken.queryId, callerInfo.cnapName);
         cacheEntry.hasPendingQuery = true;
         phoneNumberService.getPhoneNumberInfo(cacheEntry.number, listener);
       }
@@ -864,10 +864,12 @@ public class ContactInfoCache implements OnImageLoadCompleteListener {
 
     private final String callId;
     private final int queryIdOfRemoteLookup;
+    private final String cnapName;
 
-    PhoneNumberServiceListener(String callId, int queryId) {
+    PhoneNumberServiceListener(String callId, int queryId, String cnapName) {
       this.callId = callId;
       queryIdOfRemoteLookup = queryId;
+      this.cnapName = cnapName;
     }
 
     @Override
@@ -885,7 +887,9 @@ public class ContactInfoCache implements OnImageLoadCompleteListener {
         return;
       }
       ContactCacheEntry entry = new ContactCacheEntry();
-      entry.namePrimary = info.getDisplayName();
+      // Preserve the operator-provided CNAP name over reverse lookup results.
+      entry.namePrimary =
+          TextUtils.isEmpty(cnapName) ? info.getDisplayName() : cnapName;
       entry.number = info.getNumber();
       entry.contactLookupResult = info.getLookupSource();
       entry.isBusiness = info.isBusiness();
