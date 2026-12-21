@@ -31,6 +31,6 @@ ca3ab23f6e095df68b006502e377f3ccfd0e5b13909c250ba1dad2c0845dee76
 
 The next focus will be auditing the third-party SDKs and network/telemetry components already identified, then removing unnecessary tracking components without breaking camera features that depend on them. This work is not part of v0.3.
 
-## ## License and attribution
+## License and attribution
 
 This is a modification of the LAVA LXX521 stock camera application and includes third-party components inherited from the original application. No claim of ownership over the original LAVA/OEM code or bundled third-party libraries is made here. Users distributing modified APKs should review applicable OEM and third-party license terms and distribution permissions.
